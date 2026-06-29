@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project IN-PACT - Government of India</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* GIGW Compliance Colors */
+        :root {
+            --gigw-navy: #001f3f;
+            --gigw-saffron: #FF9933;
+            --gigw-green: #138808;
+            --gigw-blue: #0066CC;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f5f5;
+        }
+        
+        .gigw-header {
+            background-color: var(--gigw-navy);
+            border-bottom: 4px solid var(--gigw-saffron);
+        }
+        
+        .gigw-header-stripe {
+            height: 4px;
+            background: linear-gradient(90deg, var(--gigw-saffron) 33%, white 33%, white 66%, var(--gigw-green) 66%);
+            margin-bottom: 0;
+        }
+        
+        .nav-link {
+            color: #333;
+            font-weight: 500;
+            padding: 12px 16px;
+            border-left: 4px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            background-color: #e8f4f8;
+            border-left-color: var(--gigw-blue);
+            color: var(--gigw-blue);
+        }
+        
+        .nav-link.active {
+            background-color: #e8f4f8;
+            border-left-color: var(--gigw-blue);
+            color: var(--gigw-blue);
+            font-weight: 600;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 4px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            transition: box-shadow 0.3s ease;
+        }
+        
+        .card:hover {
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+        
+        .card-header {
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 12px;
+            margin-bottom: 12px;
+        }
+        
+        .stat-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--gigw-navy);
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            color: #666;
+            margin-top: 4px;
+        }
+        
+        .table-header {
+            background-color: #f9f9f9;
+            border-bottom: 2px solid #ddd;
+            font-weight: 600;
+            color: var(--gigw-navy);
+        }
+        
+        .table-row {
+            border-bottom: 1px solid #e8e8e8;
+            transition: background-color 0.2s;
+        }
+        
+        .table-row:hover {
+            background-color: #f9f9f9;
+        }
+        
+        .rank-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            font-weight: 700;
+            font-size: 14px;
+            color: white;
+        }
+        
+        .rank-high {
+            background-color: #d32f2f;
+        }
+        
+        .rank-medium {
+            background-color: var(--gigw-saffron);
+        }
+        
+        .rank-low {
+            background-color: var(--gigw-green);
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        
+        .status-pending {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+        
+        .status-approved {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        
+        .status-justification {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        
+        .warning-alert {
+            background-color: #fff5f5;
+            border-left: 4px solid #d32f2f;
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 2px;
+        }
+        
+        .warning-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: #d32f2f;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 2px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        
+        .btn-primary {
+            background-color: var(--gigw-blue);
+            color: white;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 2px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: background-color 0.3s;
+        }
+        
+        .btn-primary:hover {
+            background-color: #0052a3;
+        }
+        
+        .btn-secondary {
+            background-color: #e0e0e0;
+            color: #333;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 2px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: background-color 0.3s;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #d0d0d0;
+        }
+        
+        .footer {
+            background-color: var(--gigw-navy);
+            color: white;
+            border-top: 4px solid var(--gigw-saffron);
+        }
+        
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: #000;
+            color: white;
+            padding: 8px;
+            text-decoration: none;
+            z-index: 100;
+        }
+        
+        .skip-link:focus {
+            top: 0;
+        }
+        
+        .utility-bar {
+            background-color: #2c3e50;
+            color: #ecf0f1;
+            font-size: 12px;
+            padding: 8px 0;
+        }
+        
+        .utility-link {
+            color: #ecf0f1;
+            text-decoration: none;
+            margin: 0 12px;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        
+        .utility-link:hover {
+            color: var(--gigw-saffron);
+        }
+        
+        .text-size-btn {
+            padding: 2px 8px;
+            margin: 0 2px;
+            background-color: transparent;
+            border: 1px solid #ecf0f1;
+            color: #ecf0f1;
+            cursor: pointer;
+            border-radius: 2px;
+            font-size: 12px;
+            transition: all 0.3s;
+        }
+        
+        .text-size-btn:hover,
+        .text-size-btn.active {
+            background-color: var(--gigw-saffron);
+            color: white;
+            border-color: var(--gigw-saffron);
+        }
+        
+        .emblem {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+        }
+
+        .need-score-bar {
+            width: 100%;
+            height: 8px;
+            background-color: #e0e0e0;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .need-score-fill {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+
+        .score-high {
+            background-color: #d32f2f;
+        }
+
+        .score-medium {
+            background-color: var(--gigw-saffron);
+        }
+
+        .score-low {
+            background-color: var(--gigw-green);
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to Main Content</a>
+    
+    <!-- Utility Bar (Accessibility) -->
+    <div class="utility-bar" role="region" aria-label="Accessibility options">
+        <div class="max-w-7xl mx-auto px-4 flex items-center justify-between flex-wrap gap-4">
+            <div class="flex items-center gap-6">
+                <a href="#" class="utility-link" title="Skip to Main Content">Skip to Main Content</a>
+                <a href="#" class="utility-link" title="Enable Screen Reader Access">Screen Reader Access</a>
+            </div>
+            <div class="flex items-center gap-4">
+                <span class="text-xs">Text Size:</span>
+                <button class="text-size-btn" onclick="changeFontSize(0.9)">A−</button>
+                <button class="text-size-btn active" onclick="changeFontSize(1)">A</button>
+                <button class="text-size-btn" onclick="changeFontSize(1.1)">A+</button>
+                <div style="width: 1px; height: 16px; background-color: #555; margin: 0 12px;"></div>
+                <select class="text-size-btn" style="cursor: pointer;" onchange="changeLanguage(this.value)">
+                    <option value="en">English</option>
+                    <option value="hi">हिन्दी</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Header -->
+    <div class="gigw-header">
+        <div class="gigw-header-stripe"></div>
+        <div class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-4">
+                <div class="emblem"><i class="fas fa-crown" style="color: #FFD700;"></i></div>
+                <div>
+                    <div class="text-white text-sm font-semibold">Government of India</div>
+                    <div class="text-white text-sm">भारत सरकार</div>
+                    <div class="text-gray-300 text-xs mt-1">Ministry of Public Grievances & Infrastructure</div>
+                </div>
+            </div>
+            <div class="text-right">
+                <div class="text-white text-lg font-bold">Project IN-PACT</div>
+                <div class="text-gray-300 text-xs">Public Allocation and Community Transparency</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="max-w-7xl mx-auto px-4 py-6">
+        <div class="flex gap-6">
+            <!-- Sidebar Navigation -->
+            <aside class="w-64 flex-shrink-0">
+                <nav class="card">
+                    <div class="nav-link active" onclick="switchTab('dashboard')"><i class="fas fa-chart-line"></i> Dashboard</div>
+                    <div class="nav-link" onclick="switchTab('requests')"><i class="fas fa-list-check"></i> Public Requests</div>
+                    <div class="nav-link" onclick="switchTab('priority')"><i class="fas fa-star"></i> Priority List</div>
+                    <div class="nav-link" onclick="switchTab('reports')"><i class="fas fa-chart-bar"></i> Transparency Reports</div>
+                    <div class="nav-link" onclick="switchTab('login')"><i class="fas fa-lock"></i> MLA/MP Login</div>
+                </nav>
+            </aside>
+
+            <!-- Main Content -->
+            <main id="main-content" class="flex-1">
+                <!-- Overview Cards -->
+                <div class="grid grid-cols-3 gap-6 mb-8">
+                    <div class="card p-6">
+                        <div class="card-header">
+                            <div class="stat-label"><i class="fas fa-coins"></i> Total Funds Allocated</div>
+                        </div>
+                        <div class="stat-value">₹ 45.2 Cr</div>
+                        <div class="stat-label mt-3">Across 128 Projects</div>
+                    </div>
+                    
+                    <div class="card p-6">
+                        <div class="card-header">
+                            <div class="stat-label"><i class="fas fa-exclamation-triangle"></i> High-Priority Pending</div>
+                        </div>
+                        <div class="stat-value">24</div>
+                        <div class="stat-label mt-3">Awaiting Approval</div>
+                    </div>
+                    
+                    <div class="card p-6">
+                        <div class="card-header">
+                            <div class="stat-label"><i class="fas fa-file-contract"></i> Pending Justifications</div>
+                        </div>
+                        <div class="stat-value">3</div>
+                        <div class="stat-label mt-3">Formal Written Justification Required</div>
+                    </div>
+                </div>
+
+                <!-- Priority List Table -->
+                <div class="card mb-8">
+                    <div class="p-6 border-b-2 border-gray-200">
+                        <h2 class="text-xl font-bold text-gray-800"><i class="fas fa-list"></i> Optimized Priority List - Cross-Referenced Projects</h2>
+                        <p class="text-sm text-gray-600 mt-1">Ranked by AI Need Score and Public Demand Analysis</p>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead>
+                                <tr class="table-header">
+                                    <th class="text-left py-3 px-4">Rank</th>
+                                    <th class="text-left py-3 px-4">Project Name</th>
+                                    <th class="text-center py-3 px-4">AI Need Score</th>
+                                    <th class="text-center py-3 px-4">Public Requests</th>
+                                    <th class="text-left py-3 px-4">Status</th>
+                                    <th class="text-center py-3 px-4">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Row 1 -->
+                                <tr class="table-row">
+                                    <td class="py-4 px-4"><span class="rank-badge rank-high">1</span></td>
+                                    <td class="py-4 px-4">
+                                        <div class="font-semibold text-gray-800">Water Supply Pipeline - Ward 7</div>
+                                        <div class="text-xs text-gray-500">Location: Mumbai Central</div>
+                                    </td>
+                                    <td class="py-4 px-4 text-center">
+                                        <div style="margin-bottom: 6px;">
+                                            <span class="font-bold text-gray-800">94/100</span>
+                                        </div>
+                                        <div class="need-score-bar">
+                                            <div class="need-score-fill score-high" style="width: 94%;"></div>
+                                        </div>
+                                    </td>
+                                    <td class="py-4 px-4 text-center"><span class="font-semibold text-gray-800">1,247</span></td>
+                                    <td class="py-4 px-4"><span class="status-badge status-approved">Approved</span></td>
+                                    <td class="py-4 px-4 text-center">
+                                        <button class="btn-primary text-xs"><i class="fas fa-eye"></i> View</button>
+                                    </td>
+                                </tr>
+
+                                <!-- Row 2 -->
+                                <tr class="table-row">
+                                    <td class="py-4 px-4"><span class="rank-badge rank-high">2</span></td>
+                                    <td class="py-4 px-4">
+                                        <div class="font-semibold text-gray-800">Bridge Repair - Ward 4</div>
+                                        <div class="text-xs text-gray-500">Location: Mumbai South</div>
+                                    </td>
+                                    <td class="py-4 px-4 text-center">
+                                        <div style="margin-bottom: 6px;">
+                                            <span class="font-bold text-gray-800">91/100</span>
+                                        </div>
+                                        <div class="need-score-bar">
+                                            <div class="need-score-fill score-high" style="width: 91%;"></div>
+                                        </div>
+                                    </td>
+                                    <td class="py-4 px-4 text-center"><span class="font-semibold text-gray-800">1,095</span></td>
+                                    <td class="py-4 px-4"><span class="status-badge status-approved">Approved</span></td>
+                                    <td class="py-4 px-4 text-center">
+                                        <button class="btn-primary text-xs"><i class="fas fa-eye"></i> View</button>
+                                    </td>
+                                </tr>
+
+                                <!-- Row 3 - ANTI-CORRUPTION HIGHLIGHT -->
+                                <tr class="table-row" style="background-color: #fffaf0;">
+                                    <td class="py-4 px-4"><span class="rank-badge rank-high">3</span></td>
+                                    <td class="py-4 px-4">
+                                        <div>
+                                            <div class="font-semibold text-gray-800">School Building Construction - Ward 9</div>
+                                            <div class="text-xs text-gray-500">Location: Mumbai East | Allocated Budget: ₹2.3 Cr</div>
+                                            <div class="warning-alert" style="margin-top: 8px;">
+                                                <div class="flex items-center gap-2">
+                                                    <span class="warning-badge"><i class="fas fa-exclamation-circle"></i> AWAITING FORMAL WRITTEN JUSTIFICATION FROM MLA</span>
+                                                </div>
+                                                <div class="text-xs text-gray-700 mt-2">
+                                                    Project ranked #3 by AI analysis but was skipped in previous allocation cycle. Official justification document is pending from constituency representative.
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="py-4 px-4 text-center">
+                                        <div style="margin-bottom: 6px;">
+                                            <span class="font-bold text-gray-800">89/100</span>
+                                        </div>
+                                        <div class="need-score-bar">
+                                            <div class="need-score-fill score-high" style="width: 89%;"></div>
+                                        </div>
+                                    </td>
+                                    <td class="py-4 px-4 text-center"><span class="font-semibold text-gray-800">982</span></td>
+                                    <td class="py-4 px-4"><span class="status-badge status-justification">JUSTIFICATION PENDING</span></td>
+                                    <td class="py-4 px-4 text-center">
+                                        <button class="btn-secondary text-xs" onclick="viewJustification()"><i class="fas fa-file-alt"></i> View Justification</button>
+                                    </td>
+                                </tr>
+
+                                <!-- Row 4 -->
+                                <tr class="table-row">
+                                    <td class="py-4 px-4"><span class="rank-badge rank-medium">4</span></td>
+                                    <td class="py-4 px-4">
+                                        <div class="font-semibold text-gray-800">Road Pothole Repair - Ward 12</div>
+                                        <div class="text-xs text-gray-500">Location: Mumbai North</div>
+                                    </td>
+                                    <td class="py-4 px-4 text-center">
+                                        <div style="margin-bottom: 6px;">
+                                            <span class="font-bold text-gray-800">76/100</span>
+                                        </div>
+                                        <div class="need-score-bar">
+                                            <div class="need-score-fill score-medium" style="width: 76%;"></div>
+                                        </div>
+                                    </td>
+                                    <td class="py-4 px-4 text-center"><span class="font-semibold text-gray-800">654</span></td>
+                                    <td class="py-4 px-4"><span class="status-badge status-pending">Pending</span></td>
+                                    <td class="py-4 px-4 text-center">
+                                        <button class="btn-primary text-xs"><i class="fas fa-eye"></i> View</button>
+                                    </td>
+                                </tr>
+
+                                <!-- Row 5 -->
+                                <tr class="table-row">
+                                    <td class="py-4 px-4"><span class="rank-badge rank-medium">5</span></td>
+                                    <td class="py-4 px-4">
+                                        <div class="font-semibold text-gray-800">Public Park Renovation - Ward 8</div>
+                                        <div class="text-xs text-gray-500">Location: Mumbai Central West</div>
+                                    </td>
+                                    <td class="py-4 px-4 text-center">
+                                        <div style="margin-bottom: 6px;">
+                                            <span class="font-bold text-gray-800">68/100</span>
+                                        </div>
+                                        <div class="need-score-bar">
+                                            <div class="need-score-fill score-medium" style="width: 68%;"></div>
+                                        </div>
+                                    </td>
+                                    <td class="py-4 px-4 text-center"><span class="font-semibold text-gray-800">421</span></td>
+                                    <td class="py-4 px-4"><span class="status-badge status-pending">Pending</span></td>
+                                    <td class="py-4 px-4 text-center">
+                                        <button class="btn-primary text-xs"><i class="fas fa-eye"></i> View</button>
+                                    </td>
+                                </tr>
+
+                                <!-- Row 6 -->
+                                <tr class="table-row">
+                                    <td class="py-4 px-4"><span class="rank-badge rank-low">6</span></td>
+                                    <td class="py-4 px-4">
+                                        <div class="font-semibold text-gray-800">Street Lighting Upgrade - Ward 2</div>
+                                        <div class="text-xs text-gray-500">Location: Mumbai West</div>
+                                    </td>
+                                    <td class="py-4 px-4 text-center">
+                                        <div style="margin-bottom: 6px;">
+                                            <span class="font-bold text-gray-800">45/100</span>
+                                        </div>
+                                        <div class="need-score-bar">
+                                            <div class="need-score-fill score-low" style="width: 45%;"></div>
+                                        </div>
+                                    </td>
+                                    <td class="py-4 px-4 text-center"><span class="font-semibold text-gray-800">234</span></td>
+                                    <td class="py-4 px-4"><span class="status-badge status-pending">Pending</span></td>
+                                    <td class="py-4 px-4 text-center">
+                                        <button class="btn-primary text-xs"><i class="fas fa-eye"></i> View</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="p-4 border-t border-gray-200 text-xs text-gray-600">
+                        <strong>Note:</strong> Projects are prioritized using AI analysis of public need scores, emergency indicators, and democratic allocation principles. All high-priority projects skipped require formal written justification from constituency representatives.
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer mt-12">
+        <div class="max-w-7xl mx-auto px-4 py-8">
+            <div class="grid grid-cols-4 gap-8 mb-8 text-sm">
+                <div>
+                    <h4 class="font-semibold mb-3"><i class="fas fa-file-alt"></i> Website Policies</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-gray-300 transition"><i class="fas fa-lock"></i> Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-gray-300 transition"><i class="fas fa-scroll"></i> Terms of Use</a></li>
+                        <li><a href="#" class="hover:text-gray-300 transition"><i class="fas fa-exclamation"></i> Disclaimer</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-3"><i class="fas fa-headset"></i> Help & Support</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-gray-300 transition"><i class="fas fa-question-circle"></i> FAQ</a></li>
+                        <li><a href="#" class="hover:text-gray-300 transition"><i class="fas fa-envelope"></i> Contact Us</a></li>
+                        <li><a href="#" class="hover:text-gray-300 transition"><i class="fas fa-universal-access"></i> Accessibility Help</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-3"><i class="fas fa-info-circle"></i> About</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-gray-300 transition">About IN-PACT</a></li>
+                        <li><a href="#" class="hover:text-gray-300 transition"><i class="fas fa-cogs"></i> Methodology</a></li>
+                        <li><a href="#" class="hover:text-gray-300 transition"><i class="fas fa-eye"></i> Transparency</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-3"><i class="fas fa-share-alt"></i> Social</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-gray-300 transition"><i class="fab fa-twitter"></i> Twitter</a></li>
+                        <li><a href="#" class="hover:text-gray-300 transition"><i class="fab fa-facebook"></i> Facebook</a></li>
+                        <li><a href="#" class="hover:text-gray-300 transition"><i class="fab fa-linkedin"></i> LinkedIn</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 pt-6 text-center text-xs text-gray-400">
+                <p>Designed, Developed and Hosted by</p>
+                <p class="font-semibold text-white mt-2">National Informatics Centre (NIC)</p>
+                <p class="mt-2">© 2024 Government of India. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function switchTab(tab) {
+            console.log('Switching to:', tab);
+            // In a real app, this would load different content
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+
+        function changeFontSize(scale) {
+            const buttons = document.querySelectorAll('.text-size-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            document.body.style.fontSize = (16 * scale) + 'px';
+        }
+
+        function changeLanguage(lang) {
+            alert('Language changed to: ' + (lang === 'hi' ? 'हिन्दी' : 'English'));
+            // In a real app, this would load translated content
+        }
+
+        function viewJustification() {
+            alert('Opening: Formal Written Justification Document\n\n' +
+                  'Document: School Building Construction - Ward 9\n' +
+                  'Status: Awaiting MLA Submission\n' +
+                  'Required By: ' + new Date(Date.now() + 7*24*60*60*1000).toLocaleDateString() + '\n\n' +
+                  'This project was ranked #3 by AI analysis but requires formal written justification from the constituency representative before allocation.');
+        }
+
+        // Set active nav link on load
+        window.addEventListener('DOMContentLoaded', function() {
+            document.querySelector('.nav-link').classList.add('active');
+        });
+    </script>
+</body>
+</html>
